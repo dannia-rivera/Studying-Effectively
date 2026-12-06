@@ -1,0 +1,9 @@
+export type Mode = 'screen' | 'book';
+export type State = 'ON_TARGET' | 'AWAY' | 'UNKNOWN';
+export type Target = 'SCREEN' | 'BOOK_AREA' | 'AWAY' | 'UNKNOWN';
+export type FeatureVector = { yawProxy:number; pitchProxy:number; leftIrisX:number|null; rightIrisX:number|null; irisY:number|null };
+export type ObjectLabel = 'book'|'cell phone'|'laptop'|'other';
+export type DetectedObject = {label:ObjectLabel; score:number; x:number; y:number; width:number; height:number};
+export type Prediction = { timestampMs:number; mode:Mode; target:Target; state:State; features:FeatureVector|null; objects:DetectedObject[]; confidence:null; note:string };
+export type Event = {startMs:number;endMs:number;durationMs:number;completed:boolean};
+export type Metrics = {sessionMs:number;onTargetMs:number;awayMs:number;unknownMs:number;breakMs:number;interruptions:number;averageInterruptionMs:number;longestInterruptionMs:number;onTargetPercent:number|null;events:Event[]};
