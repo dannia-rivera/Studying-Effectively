@@ -65,6 +65,7 @@ if (view) {
 
 function updateMetrics(now: number) {
   metrics = tracker.getMetrics(now);
+  (window as Window & {studyfocusMetrics?: Metrics | null}).studyfocusMetrics = metrics;
   syncView();
 }
 
@@ -139,6 +140,7 @@ async function startCamera() {
     classifier.reset();
     tracker.reset();
     metrics = null;
+    (window as Window & {studyfocusMetrics?: Metrics | null}).studyfocusMetrics = null;
     lastFrame = 0;
     active = true;
     message = 'Camera ready. Select Calibrate.';
@@ -224,5 +226,6 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
+document.addEventListener('studyfocus:finish', stopCamera);
 window.addEventListener('pagehide', stopCamera);
 syncView();

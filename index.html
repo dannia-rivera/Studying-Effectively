@@ -26,7 +26,7 @@ const durations={
   long:savedDurations.long||900
 };const format=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;const progress=()=>Math.min(100,Math.round(completed/goal*100));function navigate(p){page=p;render()}function button(text,action,kind=''){return `<button class="btn ${kind}" data-action="${action}">${text}</button>`};function card(v){return `<div class="card">${v}</div>`};function header(t,s){return `<h1>${t}</h1><p>${s}</p>`};function bar(p){return `<div class="progress"><div style="width:${p}%"></div></div>`};function cameraPanel(){return `<div class="camera-box">${calibrated?'<div class="camera-frame"></div>':''}<div class="avatar"></div><div class="camera-caption">${camera?'● Camera demonstration active':'◯ Camera inactive'}</div></div>`};function statusLine(){return `<div class="status"><b><span class="dot ${calibrated?'green':''}"></span>Tracking Status</b><div style="color:var(--muted);margin-top:6px">${tracking}</div></div>`}
 function render(){document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page||(page==='live'&&b.dataset.page==='camera')||(page==='summary'&&b.dataset.page==='history')));if(page==='home')view.innerHTML=`<div class="content-kicker">✦ YOUR STUDY DASHBOARD</div>`+header('Welcome to StudyFocus!','Small steps lead to better study habits. Ready for a productive session?')+`<div class="grid2">${card(`<div class="label">DAILY GOAL</div><div class="stat">${completed} / ${goal} min</div>${bar(progress())}<div style="color:var(--muted);font-size:13px">${progress()}% of today's goal</div>`)}${card(`<div class="label">🔥 STUDY STREAK</div><div class="stat">${streak} days</div><p style="margin:0">Complete your first session to start a streak!</p>`)}</div><div class="subsection"><h2>Quick actions</h2><span class="section-note">Choose how you want to begin</span></div><div class="hero-actions"><button class="action" data-action="start-focus">▶ &nbsp; Start Focus Session<small>25 minute focus timer</small></button><button class="action peach" data-action="start-break">☕ &nbsp; Take a Break<small>5 or 15 minutes</small></button></div><div class="mini-row"><div class="mini-tile"><b>⏱ 25 min</b><span>recommended focus block</span></div><div class="mini-tile"><b>☕ 5 min</b><span>short recharge</span></div><div class="mini-tile"><b>✓ 50%</b><span>sample daily progress</span></div></div><div class="study-tip">💡 Study tip: break larger assignments into short sessions. A quick break can help you reset.</div>`;
-else if(page==='timer'){let pct=(1-seconds/durations[mode])*100;view.innerHTML=`<div class="content-kicker">◷ TIMER & BREAKS</div>`+header(mode==='focus'?'Focus Session':'Break Time','Set aside distraction-free time, then take a break when you need one.')+card(`<div class="timer-area"><div class="pill-row"><button class="pill ${mode==='focus'?'active':''}" data-action="focus">Focus · ${durations.focus/60} min</button><button class="pill ${mode==='short'?'active':''}" data-action="short">${durations.short/60} Min Break</button><button class="pill ${mode==='long'?'active':''}" data-action="long">1${durations.short/60} Min Break</button></div><div class="ring" style="--percent:${pct}%"><div class="ring-inner"><div class="clock" id="clock">${format(seconds)}</div><div class="label">${mode==='focus'?'Focus Time':'Break Time'}</div></div></div><div class="controls">${button('▶ Start','start','primary')}${button('Ⅱ Pause','pause')}${button('↻ Reset','reset')}${button('Camera + Timer','camera-timer','primary')}${button('End & See Summary','finish')}</div><p style="margin-top:23px;font-size:13px">Start a focus session or use your camera for additional tracking.</p><div class="callout" style="justify-content:center">🌿 Keep it manageable: try one focused session at a time.</div></div>`)}
+else if(page==='timer'){let pct=(1-seconds/durations[mode])*100;view.innerHTML=`<div class="content-kicker">◷ TIMER & BREAKS</div>`+header(mode==='focus'?'Focus Session':'Break Time','Set aside distraction-free time, then take a break when you need one.')+card(`<div class="timer-area"><div class="pill-row"><button class="pill ${mode==='focus'?'active':''}" data-action="focus">Focus · ${durations.focus/60} min</button><button class="pill ${mode==='short'?'active':''}" data-action="short">${durations.short/60} Min Break</button><button class="pill ${mode==='long'?'active':''}" data-action="long">${durations.long/60} Min Break</button></div><div class="ring" style="--percent:${pct}%"><div class="ring-inner"><div class="clock" id="clock">${format(seconds)}</div><div class="label">${mode==='focus'?'Focus Time':'Break Time'}</div></div></div><div class="controls">${button('▶ Start','start','primary')}${button('Ⅱ Pause','pause')}${button('↻ Reset','reset')}${button('Camera + Timer','camera-timer','primary')}${button('End & See Summary','finish')}</div><p style="margin-top:23px;font-size:13px">Start a focus session or use your camera for additional tracking.</p><div class="callout" style="justify-content:center">🌿 Keep it manageable: try one focused session at a time.</div></div>`)}
 else if(page==='camera'||page==='live') {
   let pct = (1-seconds/durations[mode])*100;
 
@@ -71,7 +71,7 @@ else if(page==='camera'||page==='live') {
           <button class="pill ${mode==='short'?'active':''}"
             data-action="short">${durations.short/60} Min Break</button>
           <button class="pill ${mode==='long'?'active':''}"
-            data-action="long">1${durations.short/60} Min Break</button>
+            data-action="long">${durations.long/60} Min Break</button>
         </div>
 
         <div class="timer-area">
@@ -115,8 +115,47 @@ else if(page==='camera'||page==='live') {
         </div>
       `)}
     </div>`;
-}else if(page==='summary')view.innerHTML=`<div class="content-kicker">★ YOUR SESSION RECAP</div>`+header('🎉 Session Complete!','Nice work showing up. Here’s an example of your session results.')+`<div class="grid2">${card(`<div class="label">TOTAL STUDY TIME</div><div class="stat">25:00</div>`)}${card(`<div class="label">SCREEN FACING · DEMO</div><div class="stat">${screenPercent}%</div>`) }${card(`<div class="label">INTERRUPTIONS · DEMO</div><div class="stat">${interruptions}</div>`)}${card(`<div class="label">LONGEST AWAY · DEMO</div><div class="stat">${awaySeconds} sec</div>`)}</div><div class="controls" style="margin-top:24px">${button('Download Demo Summary JSON','download','primary')}${button('Back to Home','home')}${button('See Study History','history')}</div><div class="demo-note">Camera and interruption statistics are sample prototype data, not measurements from actual detection.</div>`;
-else if(page==='history'){let vals=historyTab==='Daily'?[32,63,44,78,54,90,65]:historyTab==='Weekly'?[44,67,79,55,86,74,90]:[65,40,70,83,62,95,78];view.innerHTML=`<div class="content-kicker">▥ YOUR STUDY INSIGHTS</div>`+header('Study History','Explore trends over time and celebrate your progress.')+card(`<div class="pill-row" style="justify-content:flex-start"><button class="pill ${historyTab==='Daily'?'active':''}" data-action="daily">Daily</button><button class="pill ${historyTab==='Weekly'?'active':''}" data-action="weekly">Weekly</button><button class="pill ${historyTab==='Monthly'?'active':''}" data-action="monthly">Monthly</button></div><div class="history-chart">${vals.map((v,i)=>`<div class="bar" style="height:${v}%"><span>${historyTab==='Daily'?['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]:historyTab==='Weekly'?'W'+(i+1):'M'+(i+1)}</span></div>`).join('')}</div><h2 style="margin-top:50px">Recent Sessions</h2>${[['Oct 21, 2026','25 min','91%','3 interruptions'],['Oct 20, 2026','50 min','88%','5 interruptions'],['Oct 19, 2026','25 min','94%','1 interruption']].map(a=>`<div class="session-row"><b>${a[0]}</b><span>${a.slice(1).join(' · ')}</span></div>`).join('')}<div class="demo-note">History data is illustrative for the prototype.</div>`)}
+}else if(page==='summary'){
+    const s = lastSession;
+
+    view.innerHTML =
+      header('Session Complete', 'Your study session results.') +
+      '<div class="grid2">' +
+      card('<div class="label">STUDY TIME</div><div class="stat">' +
+        (s ? format(s.durationSeconds) : '--') + '</div>') +
+      card('<div class="label">SCREEN FACING</div><div class="stat">' +
+        showPercent(s?.screenFacingPercent) + '</div>') +
+      card('<div class="label">INTERRUPTIONS</div><div class="stat">' +
+        (s?.interruptions ?? 'Not measured') + '</div>') +
+      card('<div class="label">LONGEST AWAY</div><div class="stat">' +
+        (s?.longestInterruptionMs == null ? 'Not measured' :
+        (s.longestInterruptionMs / 1000).toFixed(1) + ' sec') +
+        '</div>') +
+      '</div><div class="controls" style="margin-top:24px">' +
+      button('Download Summary', 'download', 'primary') +
+      button('Back to Home', 'home') +
+      button('See Study History', 'history') +
+      '</div>';
+  }
+else if(page==='history'){
+    const sessions = getSessions();
+
+    const rows = sessions.map(s =>
+      '<div class="session-row"><b>' +
+      new Date(s.date).toLocaleString() +
+      '</b><span>' +
+      format(s.durationSeconds) + ' ? ' +
+      showPercent(s.screenFacingPercent) + ' facing ? ' +
+      (s.interruptions ?? 'Not measured') +
+      ' interruptions</span></div>'
+    ).join('');
+
+    view.innerHTML =
+      header('Study History', 'Your saved study sessions.') +
+      card(sessions.length
+        ? '<h2>Recent Sessions</h2>' + rows
+        : '<p>No completed sessions yet.</p>');
+  }
 else if(page==='settings')view.innerHTML=`<div class="content-kicker">⚙ PREFERENCES</div>`+header('Settings','Set a goal that fits your schedule.')+card(`<h2>Daily Study Goal</h2><p>Choose how many minutes you want to study each day.</p><label>Minutes per day &nbsp;<input type="number" min="1" max="1440" id="goal" value="${goal}"></label><div class="subsection"><h2>Timer Preferences</h2></div>
 <p>Choose how long you want to study and take breaks.</p>
 <div class="stack">
@@ -136,7 +175,61 @@ else if(page==='settings')view.innerHTML=`<div class="content-kicker">⚙ PREFER
 <div style="margin-top:20px">
   ${button('Save Preferences','save-goal','primary')}
 </div>`)}
-function stop(){running=false;clearInterval(ticker);ticker=null}function finish(){stop();if(!sessionDone){completed+=25;sessionDone=true}page='summary';render()}document.addEventListener('click',e=>{let n=e.target.closest('button');if(!n)return;if(n.dataset.page){navigate(n.dataset.page);return}switch(n.dataset.action){case 'start-focus':mode='focus';seconds=durations.focus;sessionDone=false;navigate('timer');break;case 'start-break':mode='short';seconds=durations.short;navigate('timer');break;case 'focus':case 'short':case 'long':stop();mode=n.dataset.action;seconds=durations[mode];navigate('timer');break;case 'start':if(running)return;running=true;ticker=setInterval(()=>{seconds--;let clock=document.querySelector('#clock');if(clock)clock.textContent=format(Math.max(0,seconds));if(seconds<=0){finish()}},1000);break;case 'pause':stop();break;case 'reset':stop();seconds=durations[mode];render();break;case 'finish':finish();break;case 'camera-timer':navigate('camera');break;case 'camera-start':camera=true;tracking='Camera ready · not calibrated (demo)';render();break;case 'calibrate':camera=true;calibrated=true;tracking='Screen facing · demo calibrated';render();break;case 'camera-stop':camera=false;calibrated=false;tracking='Waiting for camera…';render();break;case 'go-live':navigate('live');break;case 'away':interruptions++;awaySeconds=Math.max(awaySeconds,8);screenPercent=Math.max(60,screenPercent-3);tracking='Looking away · simulated';render();break;case 'return':tracking='Screen facing · simulated';render();break;case 'home':navigate('home');break;case 'history':navigate('history');break;case 'daily':case 'weekly':case 'monthly':historyTab=n.dataset.action[0].toUpperCase()+n.dataset.action.slice(1);render();break;case 'save-goal':
+
+/* STUDYFOCUS_REAL_HISTORY_V1 */
+const historyKey = 'studyfocus-real-sessions';
+let lastSession = null;
+
+function getSessions() {
+  try {
+    return JSON.parse(localStorage.getItem(historyKey) || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function saveSession(session) {
+  localStorage.setItem(
+    historyKey,
+    JSON.stringify([session, ...getSessions()].slice(0, 100))
+  );
+}
+
+function showPercent(value) {
+  return value == null ? 'Not measured' : value.toFixed(1) + '%';
+}
+function stop(){running=false;clearInterval(ticker);ticker=null}function finish(){
+    stop();
+
+    if (sessionDone) {
+      page = 'summary';
+      render();
+      return;
+    }
+
+    document.dispatchEvent(new Event('studyfocus:finish'));
+
+    const m = window.studyfocusMetrics || null;
+    const elapsed = Math.max(0, durations[mode] - seconds);
+
+    lastSession = {
+      date: new Date().toISOString(),
+      mode: mode,
+      durationSeconds: elapsed,
+      screenFacingPercent: m?.screenFacingPercent ?? null,
+      interruptions: m?.interruptions ?? null,
+      longestInterruptionMs: m?.longestInterruptionMs ?? null
+    };
+
+    if (elapsed > 0) {
+      if (mode === 'focus') completed += elapsed / 60;
+      saveSession(lastSession);
+    }
+
+    sessionDone = true;
+    page = 'summary';
+    render();
+  }document.addEventListener('click',e=>{let n=e.target.closest('button');if(!n)return;if(n.dataset.page){navigate(n.dataset.page);return}switch(n.dataset.action){case 'start-focus':mode='focus';seconds=durations.focus;sessionDone=false;navigate('timer');break;case 'start-break':mode='short';seconds=durations.short;navigate('timer');break;case 'focus':case 'short':case 'long':stop();mode=n.dataset.action;seconds=durations[mode];navigate('timer');break;case 'start':if(running)return;running=true;ticker=setInterval(()=>{seconds--;let clock=document.querySelector('#clock');if(clock)clock.textContent=format(Math.max(0,seconds));if(seconds<=0){finish()}},1000);break;case 'pause':stop();break;case 'reset':stop();seconds=durations[mode];render();break;case 'finish':finish();break;case 'camera-timer':navigate('camera');break;case 'camera-start':camera=true;tracking='Camera ready · not calibrated (demo)';render();break;case 'calibrate':camera=true;calibrated=true;tracking='Screen facing · demo calibrated';render();break;case 'camera-stop':camera=false;calibrated=false;tracking='Waiting for camera…';render();break;case 'go-live':navigate('live');break;case 'away':interruptions++;awaySeconds=Math.max(awaySeconds,8);screenPercent=Math.max(60,screenPercent-3);tracking='Looking away · simulated';render();break;case 'return':tracking='Screen facing · simulated';render();break;case 'home':navigate('home');break;case 'history':navigate('history');break;case 'daily':case 'weekly':case 'monthly':historyTab=n.dataset.action[0].toUpperCase()+n.dataset.action.slice(1);render();break;case 'save-goal':
   goal=Math.max(1,parseInt(document.querySelector('#goal').value,10)||240);
   for(const key of ['focus','short','long']){
     const field=document.querySelector('#'+key+'-length');
@@ -151,7 +244,7 @@ function stop(){running=false;clearInterval(ticker);ticker=null}function finish(
   stop();
   seconds=durations[mode];
   navigate('home');
-  break;case 'download':let data={type:'simulated demo summary',study_minutes:25,screen_facing_percent_demo:screenPercent,interruptions_demo:interruptions,longest_away_seconds_demo:awaySeconds};let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));link.download='studyfocus-demo-summary.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);break}});render();
+  break;case 'download':let data=lastSession||{message:'No session completed'};let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));link.download='studyfocus-session-summary.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);break}});render();
 </script><script>
 
 </script><script type="module" src="/src/integration.ts"></script></body></html>
